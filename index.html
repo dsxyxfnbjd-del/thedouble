@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Double Coffee Shop — Menu</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Abril+Fatface&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --brown-dark: #1a0e07;
+        --brown-deep: #2d1a0e;
+        --brown-mid: #4a2c1a;
+        --gold: #c8922a;
+        --gold-light: #e8b84b;
+        --gold-pale: #f5d98a;
+        --cream: #fdf6ec;
+        --cream-warm: #f7ead8;
+        --white: #ffffff;
+        --text-light: rgba(255, 255, 255, 0.85);
+        --text-dim: rgba(255, 255, 255, 0.5);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--brown-dark);
+        color: var(--cream);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ─── GRAIN TEXTURE OVERLAY ─── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1000;
+        opacity: 0.4;
+      }
+
+      /* ─── HERO HEADER ─── */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 30%,
+          #3d2010 0%,
+          var(--brown-dark) 70%
+        );
+      }
+
+      .hero-rings {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(200, 146, 42, 0.12);
+        animation: pulse-ring 6s ease-in-out infinite;
+      }
+      .ring:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        animation-delay: 0s;
+      }
+      .ring:nth-child(2) {
+        width: 500px;
+        height: 500px;
+        animation-delay: 1s;
+        border-color: rgba(200, 146, 42, 0.08);
+      }
+      .ring:nth-child(3) {
+        width: 720px;
+        height: 720px;
+        animation-delay: 2s;
+        border-color: rgba(200, 146, 42, 0.05);
+      }
+      .ring:nth-child(4) {
+        width: 960px;
+        height: 960px;
+        animation-delay: 3s;
+        border-color: rgba(200, 146, 42, 0.03);
+      }
+
+      @keyframes pulse-ring {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.04);
+          opacity: 0.6;
+        }
+      }
+
+      /* ─── LOGO ─── */
+      .logo-container {
+        position: relative;
+        margin-bottom: 2.5rem;
+        animation: fadeDown 1s ease both;
+      }
+
+      .logo-badge {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #4a2c1a, #1a0e07);
+        border: 3px solid var(--gold);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 0 6px rgba(200, 146, 42, 0.15),
+          0 0 40px rgba(200, 146, 42, 0.25), 0 20px 60px rgba(0, 0, 0, 0.5);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .logo-badge::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        border: 1px solid rgba(200, 146, 42, 0.3);
+      }
+
+      .logo-icon {
+        font-size: 2.8rem;
+        margin-bottom: 0.2rem;
+        filter: drop-shadow(0 2px 8px rgba(200, 146, 42, 0.4));
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .logo-text-small {
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.52rem;
+        font-weight: 300;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold-pale);
+      }
+
+      .logo-text-main {
+        font-family: "Abril Fatface", cursive;
+        font-size: 1.1rem;
+        color: var(--gold);
+        letter-spacing: 0.05em;
+        line-height: 1;
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 8vw, 4rem);
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.05;
+        animation: fadeUp 1s ease 0.2s both;
+      }
+
+      .hero-title span {
+        color: var(--gold);
+        font-style: italic;
+      }
+
+      .hero-sub {
+        font-size: 0.8rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        margin: 1rem 0 2.5rem;
+        animation: fadeUp 1s ease 0.4s both;
+      }
+
+      .hero-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        animation: fadeUp 1s ease 0.5s both;
+        width: 100%;
+        max-width: 280px;
+      }
+      .hero-divider::before,
+      .hero-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--gold));
+      }
+      .hero-divider::after {
+        background: linear-gradient(to left, transparent, var(--gold));
+      }
+      .hero-divider-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+      }
+
+      /* ─── NAV TABS ─── */
+      .nav-scroll {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 0.5rem;
+        animation: fadeUp 1s ease 0.6s both;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-tabs {
+        display: flex;
+        gap: 0.6rem;
+        padding: 0 1rem;
+        min-width: max-content;
+      }
+
+      .nav-tab {
+        padding: 0.6rem 1.2rem;
+        border-radius: 100px;
+        border: 1px solid rgba(200, 146, 42, 0.3);
+        background: rgba(200, 146, 42, 0.06);
+        color: var(--text-dim);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .nav-tab:hover,
+      .nav-tab.active {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--brown-dark);
+        font-weight: 700;
+        box-shadow: 0 4px 20px rgba(200, 146, 42, 0.35);
+      }
+
+      /* ─── SCROLL CUE ─── */
+      .scroll-cue {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        animation: fadeUp 1s ease 1s both;
+        cursor: pointer;
+      }
+      .scroll-cue span {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+      .scroll-arrow {
+        width: 28px;
+        height: 28px;
+        border: 1px solid rgba(200, 146, 42, 0.4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: bounce 2s ease infinite;
+      }
+      .scroll-arrow::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-right: 1.5px solid var(--gold);
+        border-bottom: 1.5px solid var(--gold);
+        transform: rotate(45deg) translate(-1px, -1px);
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(5px);
+        }
+      }
+
+      /* ─── MAIN CONTENT ─── */
+      .main {
+        padding: 0 1rem 5rem;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      /* ─── SECTION ─── */
+      .section {
+        margin-bottom: 4rem;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding-top: 2rem;
+      }
+      .section-icon {
+        font-size: 1.6rem;
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(
+          135deg,
+          var(--brown-mid),
+          var(--brown-deep)
+        );
+        border: 1px solid rgba(200, 146, 42, 0.3);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--cream);
+      }
+      .section-title em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .section-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          rgba(200, 146, 42, 0.4),
+          transparent
+        );
+      }
+
+      /* ─── MENU CARD ─── */
+      .menu-card {
+        background: linear-gradient(
+          145deg,
+          rgba(45, 26, 14, 0.9),
+          rgba(26, 14, 7, 0.95)
+        );
+        border: 1px solid rgba(200, 146, 42, 0.18);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 0.8rem;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .menu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(200, 146, 42, 0.5),
+          transparent
+        );
+      }
+      .menu-card:hover {
+        transform: translateY(-3px) scale(1.01);
+        border-color: rgba(200, 146, 42, 0.45);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(200, 146, 42, 0.1);
+      }
+      .menu-card:active {
+        transform: scale(0.98);
+      }
+
+      .card-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 1.3rem;
+        gap: 1rem;
+      }
+      .card-left {
+        flex: 1;
+      }
+      .card-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--cream);
+        margin-bottom: 0.2rem;
+        line-height: 1.3;
+      }
+      .card-desc {
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        line-height: 1.5;
+        font-weight: 300;
+      }
+      .card-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gold-light);
+        white-space: nowrap;
+        background: rgba(200, 146, 42, 0.1);
+        border: 1px solid rgba(200, 146, 42, 0.25);
+        border-radius: 10px;
+        padding: 0.35rem 0.75rem;
+        flex-shrink: 0;
+      }
+
+      /* FEATURED CARD */
+      .menu-card.featured {
+        background: linear-gradient(
+          135deg,
+          rgba(74, 44, 26, 0.95),
+          rgba(45, 26, 14, 0.98)
+        );
+        border-color: rgba(200, 146, 42, 0.45);
+      }
+      .menu-card.featured .card-name {
+        color: var(--gold-pale);
+      }
+      .featured-badge {
+        display: inline-block;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--brown-dark);
+        background: var(--gold);
+        border-radius: 4px;
+        padding: 0.15rem 0.5rem;
+        margin-left: 0.5rem;
+        vertical-align: middle;
+      }
+
+      /* GROUP ROW */
+      .card-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        margin-bottom: 0.8rem;
+      }
+      .card-group .menu-card {
+        margin-bottom: 0;
+      }
+
+      /* SUBSECTION LABEL */
+      .sublabel {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 1.2rem 0 0.7rem;
+        padding-left: 0.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .sublabel::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(200, 146, 42, 0.2);
+      }
+
+      /* ─── BRUNCH SPECIAL ─── */
+      .brunch-special {
+        background: linear-gradient(135deg, #2d1a0e, #1a0e07);
+        border: 1px solid rgba(200, 146, 42, 0.4);
+        border-radius: 20px;
+        padding: 1.5rem;
+        margin-bottom: 0.8rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .brunch-special::after {
+        content: "✦";
+        position: absolute;
+        right: 1.5rem;
+        top: 1rem;
+        color: var(--gold);
+        font-size: 1.5rem;
+        opacity: 0.3;
+      }
+      .brunch-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--gold-pale);
+        margin-bottom: 0.5rem;
+      }
+      .brunch-desc {
+        font-size: 0.74rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.7;
+        margin-bottom: 0.8rem;
+      }
+      .brunch-price {
+        font-family: "Abril Fatface", cursive;
+        font-size: 1.6rem;
+        color: var(--gold);
+      }
+      .brunch-price sup {
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--gold-light);
+        vertical-align: super;
+      }
+
+      /* ─── ANIMATIONS ─── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── FOOTER ─── */
+      .footer {
+        text-align: center;
+        padding: 3rem 1.5rem 2rem;
+        border-top: 1px solid rgba(200, 146, 42, 0.12);
+      }
+      .footer-logo {
+        font-family: "Abril Fatface", cursive;
+        font-size: 1.4rem;
+        color: var(--gold);
+        margin-bottom: 0.4rem;
+      }
+      .footer-sub {
+        font-size: 0.7rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+
+      /* ─── STICKY NAV ─── */
+      .sticky-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(26, 14, 7, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(200, 146, 42, 0.15);
+        transform: translateY(-100%);
+        transition: transform 0.4s ease;
+        padding: 0.7rem 0;
+      }
+      .sticky-nav.show {
+        transform: translateY(0);
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 480px) {
+        .card-group {
+          grid-template-columns: 1fr;
+        }
+        .hero-title {
+          font-size: 2rem;
+        }
+        .card-name {
+          font-size: 0.95rem;
+        }
+        .card-price {
+          font-size: 1.05rem;
+          padding: 0.3rem 0.55rem;
+        }
+        .nav-tab {
+          padding: 0.7rem 1rem;
+          font-size: 0.82rem;
+        }
+        .main {
+          padding: 0 0.75rem 5rem;
+        }
+      }
+
+      /* ─── RIPPLE ─── */
+      .menu-card {
+        overflow: hidden;
+        position: relative;
+      }
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(200, 146, 42, 0.15);
+        transform: scale(0);
+        animation: ripple-anim 0.6s linear;
+        pointer-events: none;
+      }
+      @keyframes ripple-anim {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="top">
+      <div class="hero-rings">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+      </div>
+
+      <div class="logo-container">
+        <div class="logo-badge">
+          <div class="logo-icon">☕</div>
+          <div class="logo-text-small">Coffee Shop</div>
+          <div class="logo-text-main">THE DOUBLE</div>
+        </div>
+      </div>
+
+      <h1 class="hero-title"><span>Menu</span></h1>
+      <p class="hero-sub">password wifi (THEDOUBLE2026)</p>
+
+      <div class="hero-divider">
+        <div class="hero-divider-dot"></div>
+      </div>
+
+      <div class="nav-scroll">
+        <div class="nav-tabs" id="navTabs">
+          <div class="nav-tab active" data-target="brunch">☀️ Brunch</div>
+          <div class="nav-tab" data-target="cafe">☕ Café</div>
+          <div class="nav-tab" data-target="boissons">🥤 Boissons</div>
+          <div class="nav-tab" data-target="crepes">🥞 Crêpes</div>
+          <div class="nav-tab" data-target="panini">🥖 Panini</div>
+          <div class="nav-tab" data-target="ciabatta">🫓 Ciabatta</div>
+          <div class="nav-tab" data-target="desserts">🧇 Desserts</div>
+          <div class="nav-tab" data-target="tapas">🍢 Tapas</div>
+          <div class="nav-tab" data-target="viennoiseries">
+            🥐 Viennoiseries
+          </div>
+          <div class="nav-tab" data-target="glaces">🍦 Glaces</div>
+        </div>
+      </div>
+
+      <div
+        class="scroll-cue"
+        onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"
+      >
+        <span>Découvrir</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ─── STICKY NAV ─── -->
+    <div class="sticky-nav" id="stickyNav">
+      <div class="nav-scroll">
+        <div class="nav-tabs">
+          <div class="nav-tab" data-target="brunch">☀️ Brunch</div>
+          <div class="nav-tab" data-target="cafe">☕ Café</div>
+          <div class="nav-tab" data-target="boissons">🥤 Boissons</div>
+          <div class="nav-tab" data-target="crepes">🥞 Crêpes</div>
+          <div class="nav-tab" data-target="panini">🥖 Panini</div>
+          <div class="nav-tab" data-target="ciabatta">🫓 Ciabatta</div>
+          <div class="nav-tab" data-target="desserts">🧇 Desserts</div>
+          <div class="nav-tab" data-target="tapas">🍢 Tapas</div>
+          <div class="nav-tab" data-target="viennoiseries">
+            🥐 Viennoiseries
+          </div>
+          <div class="nav-tab" data-target="glaces">🍦 Glaces</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MENU CONTENT ─── -->
+    <main class="main" id="menu">
+      <!-- BRUNCH -->
+      <section class="section" id="brunch">
+        <div class="section-header">
+          <div class="section-icon">☀️</div>
+          <h2 class="section-title"><em>Brunch</em></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="brunch-special">
+          <div class="brunch-name">Express</div>
+          <div class="brunch-desc">
+            Café au choix · Jus · Croissant ou Cake ou Pain Tartiné
+          </div>
+          <div class="brunch-price">8.5 <sup>dt</sup></div>
+        </div>
+
+        <div class="brunch-special">
+          <div class="brunch-name">Happy Time</div>
+          <div class="brunch-desc">
+            Café au choix · Jus · Croissant ou Cake · Toast · Beurre · Confiture
+            · Chocolat · Yaourt · Pain Cake
+          </div>
+          <div class="brunch-price">15.5 <sup>dt</sup></div>
+        </div>
+
+        <div class="brunch-special">
+          <div class="brunch-name">The British</div>
+          <div class="brunch-desc">
+            Café au choix · Jus · Croissant ou Cake · Jambon · Jambon Fumée · 2
+            Fromages · Omelettes
+          </div>
+          <div class="brunch-price">22.5 <sup>dt</sup></div>
+        </div>
+
+        <div class="brunch-special featured">
+          <div class="brunch-name">
+            The Double <span class="featured-badge">2 PAX</span>
+          </div>
+          <div class="brunch-desc">
+            2 Cafés au Choix · 2 Jus · 2 Croissants ou Cake · Omelette · Harissa
+            · Chocolat · 2 Yaourts · Jambon · Jambon Fumée · 2 Fromages · Pain
+            Cake · Mini Crêpes · Gaufres · Lasagnes · Salade de Fruits
+          </div>
+          <div class="brunch-price">37.5 <sup>dt</sup></div>
+        </div>
+
+        <div class="sublabel">Omelettes</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Omelette Fromage</div>
+              </div>
+              <div class="card-price">5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Thon Fromage</div>
+              </div>
+              <div class="card-price">6.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card featured">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">The Double</div>
+                <div class="card-desc">Thon · Jambon · Fromage</div>
+              </div>
+              <div class="card-price">7.5 dt</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAFÉ -->
+      <section class="section" id="cafe">
+        <div class="section-header">
+          <div class="section-icon">☕</div>
+          <h2 class="section-title"><em>Café</em></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Express</div></div>
+              <div class="card-price">2.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Américain</div>
+              </div>
+              <div class="card-price">3 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Capucin</div></div>
+              <div class="card-price">3.2 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Direct</div></div>
+              <div class="card-price">3.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Cappuccino</div>
+              </div>
+              <div class="card-price">5.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Iced Coffee</div>
+              </div>
+              <div class="card-price">5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Thé Lipton</div>
+              </div>
+              <div class="card-price">3 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Soda</div></div>
+              <div class="card-price">3.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Eau 0.5L</div></div>
+              <div class="card-price">1.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Eau 1L</div></div>
+              <div class="card-price">2.5 dt</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOISSONS -->
+      <section class="section" id="boissons">
+        <div class="section-header">
+          <div class="section-icon">🥤</div>
+          <h2 class="section-title"><em>Boissons</em></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="sublabel">Jus Frais</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Citronnade</div>
+              </div>
+              <div class="card-price">4 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Jus d'Orange</div>
+              </div>
+              <div class="card-price">4 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Fraise</div></div>
+              <div class="card-price">5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Kiwi</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Cocktail</div></div>
+              <div class="card-price">6.5 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sublabel">Milkshake</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Vanille</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Cookies</div></div>
+              <div class="card-price">6.7 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Fraise</div></div>
+              <div class="card-price">6.7 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Banane</div></div>
+              <div class="card-price">7.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Oréo</div></div>
+              <div class="card-price">7.2 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Nutella</div></div>
+              <div class="card-price">7.2 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sublabel">Smoothie</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Framboise</div>
+              </div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Fraise</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Fraise · Banane</div>
+              </div>
+              <div class="card-price">7 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Ananas</div></div>
+              <div class="card-price">6dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Pomme · Banane</div>
+              </div>
+              <div class="card-price">7 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Banane · Chocolat</div>
+              </div>
+              <div class="card-price">7.5 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sublabel">Mojito</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Virgin</div></div>
+              <div class="card-price">5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Red</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Blue</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Tropical</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Space</div></div>
+              <div class="card-price">7 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sublabel">Frappuccino</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Cookies</div></div>
+              <div class="card-price">6.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Vanille</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Nutella</div></div>
+              <div class="card-price">6.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Banane</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Oréo</div></div>
+              <div class="card-price">7 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">Caramel</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left">
+                <div class="card-name">Caramel Toffee</div>
+              </div>
+              <div class="card-price">7 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sublabel">Jwajem</div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                Jwajem Spécial <span class="featured-badge">⭐ Chef</span>
+              </div>
+              <div class="card-desc">Notre création signature</div>
+            </div>
+            <div class="card-price">10 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRÊPES -->
+      <section class="section" id="crepes">
+        <div class="section-header">
+          <div class="section-icon">🥞</div>
+          <h2 class="section-title"><em>Crêpes</em> & Gaufres</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="sublabel">Crêpes Sucrées & Gaufres</div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">normal</div></div>
+            <div class="card-price">8dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">Nutella</div></div>
+            <div class="card-price">10dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">Snickers</div></div>
+            <div class="card-price">10.5 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Fruitella</div>
+              <div class="card-desc">Chocolat · Fruits secs</div>
+            </div>
+            <div class="card-price">10dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">Speculoos</div></div>
+            <div class="card-price">9 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Crunchy</div>
+              <div class="card-desc">Chocolat · Fruits secs</div>
+            </div>
+            <div class="card-price">9.5dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Ferrero</div>
+              <div class="card-desc">Chocolat · Noisette</div>
+            </div>
+            <div class="card-price">12dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">Crêpe Saïd</div></div>
+            <div class="card-price">8 dt</div>
+          </div>
+        </div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                The Double <span class="featured-badge">Signature</span>
+              </div>
+              <div class="card-desc">Oréo · Milka · M&M</div>
+            </div>
+            <div class="card-price">14 dt</div>
+          </div>
+        </div>
+
+        <div class="sublabel">Crêpes Salées & Gaufres</div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Jambon</div>
+              <div class="card-desc">Jambon · 3 Fromages</div>
+            </div>
+            <div class="card-price">8.5 dt</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Tonno</div>
+              <div class="card-desc">Thon · 3 Fromages</div>
+            </div>
+            <div class="card-price">10 dt</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Friends</div>
+              <div class="card-desc">Jambon fumé · Champignon · 3 Fromages</div>
+            </div>
+            <div class="card-price">12 dt</div>
+          </div>
+        </div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                The Double <span class="featured-badge">Signature</span>
+              </div>
+              <div class="card-desc">Jambon · Thon · 3 Fromages</div>
+            </div>
+            <div class="card-price">12 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANINI -->
+      <section class="section" id="panini">
+        <div class="section-header">
+          <div class="section-icon">🥖</div>
+          <h2 class="section-title"><em>Panini</em></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Jambon Fromage</div>
+            </div>
+            <div class="card-price">5 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Thon Fromage</div>
+            </div>
+            <div class="card-price">6 dt</div>
+          </div>
+        </div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                The Double <span class="featured-badge">Signature</span>
+              </div>
+              <div class="card-desc">Thon · Jambon · Fromage</div>
+            </div>
+            <div class="card-price">7 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CIABATTA -->
+      <section class="section" id="ciabatta">
+        <div class="section-header">
+          <div class="section-icon">🫓</div>
+          <h2 class="section-title"><em>Ciabatta</em></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Jambon Fromage</div>
+            </div>
+            <div class="card-price">5.7 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Thon Fromage</div>
+            </div>
+            <div class="card-price">6.7 dt</div>
+          </div>
+        </div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                The Double <span class="featured-badge">Signature</span>
+              </div>
+              <div class="card-desc">Thon · Jambon · Fromage</div>
+            </div>
+            <div class="card-price">8 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESSERTS -->
+      <section class="section" id="desserts">
+        <div class="section-header">
+          <div class="section-icon">🧇</div>
+          <h2 class="section-title"><em>Desserts</em></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="sublabel">Bubble Waffle</div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                Bubble Waffle <span class="featured-badge">⭐ Spécial</span>
+              </div>
+              <div class="card-desc">Notre waffle signature croustillant</div>
+            </div>
+            <div class="card-price">13 dt</div>
+          </div>
+        </div>
+
+        <div class="sublabel">Boule et Boule</div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">10 Pièces</div></div>
+            <div class="card-price">8 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">15 Pièces</div></div>
+            <div class="card-price">12 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">20 Pièces</div></div>
+            <div class="card-price">15 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAPAS -->
+      <section class="section" id="tapas">
+        <div class="section-header">
+          <div class="section-icon">🍢</div>
+          <h2 class="section-title"><em>Tapas</em></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Boulettes au Fromage Panées</div>
+            </div>
+            <div class="card-price">7 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Chicken Nuggets</div>
+            </div>
+            <div class="card-price">8 dt</div>
+          </div>
+        </div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                Mixte <span class="featured-badge">Signature</span>
+              </div>
+              <div class="card-desc">Boulettes Fromage · Chicken Nuggets</div>
+            </div>
+            <div class="card-price">9 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIENNOISERIES & PÂTISSERIES -->
+      <section class="section" id="viennoiseries">
+        <div class="section-header">
+          <div class="section-icon">🥐</div>
+          <h2 class="section-title"><em>Viennoiseries</em></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Pain au Chocolat</div>
+            </div>
+            <div class="card-price">2.5 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left"><div class="card-name">Pain Cake</div></div>
+            <div class="card-price">3 dt</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">Doughnut Nature</div>
+            </div>
+            <div class="card-price">3 dt</div>
+          </div>
+        </div>
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                Doughnut au Choix <span class="featured-badge">Spécial</span>
+              </div>
+              <div class="card-desc">
+                Oreo · Nutella · Chocolat Blanc · Ferrero
+              </div>
+            </div>
+            <div class="card-price">4 dt</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLACES -->
+      <section class="section" id="glaces">
+        <div class="section-header">
+          <div class="section-icon">🍦</div>
+          <h2 class="section-title"><em>Glaces</em></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="sublabel">Glace au Choix</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">1 Boule</div></div>
+              <div class="card-price">3 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">2 Boules</div></div>
+              <div class="card-price">5.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">3 Boules</div></div>
+              <div class="card-price">8 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sublabel">Glace Milkshake</div>
+        <div class="card-group">
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">1 Boule</div></div>
+              <div class="card-price">3.5 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">2 Boules</div></div>
+              <div class="card-price">6 dt</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="card-inner">
+              <div class="card-left"><div class="card-name">3 Boules</div></div>
+              <div class="card-price">8.5 dt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card featured">
+          <div class="card-inner">
+            <div class="card-left">
+              <div class="card-name">
+                Glace The Double <span class="featured-badge">Signature</span>
+              </div>
+              <div class="card-desc">Notre création glacée signature</div>
+            </div>
+            <div class="card-price">10 dt</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+      <div class="footer-logo">The Double</div>
+      <div class="footer-sub">Coffee Shop . Nabeul</div>
+    </footer>
+
+    <script>
+      // ─── INTERSECTION OBSERVER for section reveal
+      const sections = document.querySelectorAll(".section");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 }
+      );
+      sections.forEach((s) => observer.observe(s));
+
+      // ─── STICKY NAV on scroll
+      const stickyNav = document.getElementById("stickyNav");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > window.innerHeight * 0.8) {
+          stickyNav.classList.add("show");
+        } else {
+          stickyNav.classList.remove("show");
+        }
+      });
+
+      // ─── SMOOTH SCROLL helper (works on iOS Safari)
+      function smoothScrollTo(el) {
+        const navHeight = stickyNav.classList.contains("show") ? stickyNav.offsetHeight : 0;
+        const top = el.getBoundingClientRect().top + window.pageYOffset - navHeight - 8;
+        try {
+          window.scrollTo({ top, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, top);
+        }
+      }
+
+      // ─── TAB NAVIGATION
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.target;
+          const el = document.getElementById(target);
+          if (el) smoothScrollTo(el);
+
+          // update active tab in same nav group
+          tab
+            .closest(".nav-tabs")
+            .querySelectorAll(".nav-tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+        });
+      });
+
+      // ─── RIPPLE on cards (supports both mouse and touch)
+      document.querySelectorAll(".menu-card").forEach((card) => {
+        function triggerRipple(clientX, clientY) {
+          const rect = card.getBoundingClientRect();
+          const r = document.createElement("div");
+          r.className = "ripple";
+          const size = Math.max(rect.width, rect.height);
+          r.style.cssText = `width:${size}px;height:${size}px;left:${
+            clientX - rect.left - size / 2
+          }px;top:${clientY - rect.top - size / 2}px`;
+          card.appendChild(r);
+          setTimeout(() => r.remove(), 700);
+        }
+
+        card.addEventListener("click", function (e) {
+          triggerRipple(e.clientX, e.clientY);
+        });
+
+        card.addEventListener("touchstart", function (e) {
+          if (e.touches && e.touches.length > 0) {
+            triggerRipple(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+      });
+
+      // ─── Highlight active section tab while scrolling
+      const allSections = document.querySelectorAll(".section[id]");
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          let current = "";
+          allSections.forEach((s) => {
+            const top = s.getBoundingClientRect().top;
+            if (top < window.innerHeight * 0.5) current = s.id;
+          });
+          document.querySelectorAll(".nav-tab").forEach((tab) => {
+            tab.classList.toggle("active", tab.dataset.target === current);
+          });
+        },
+        { passive: true }
+      );
+    </script>
+  </body>
+</html>
